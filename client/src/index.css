@@ -1,0 +1,109 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-gray-900 text-white;
+  }
+}
+
+@layer components {
+  .cyber-button {
+    @apply px-6 py-3 bg-transparent border-2 border-cyber-red text-cyber-red 
+           font-bold uppercase tracking-wider hover:bg-cyber-red hover:text-white 
+           transition-all duration-300 animate-glow;
+  }
+  
+  .cyber-button-blue {
+    @apply px-6 py-3 bg-transparent border-2 border-cyber-blue text-cyber-blue 
+           font-bold uppercase tracking-wider hover:bg-cyber-blue hover:text-white 
+           transition-all duration-300;
+  }
+  
+  .cyber-card {
+    @apply bg-dark-card border border-cyber-purple/30 rounded-lg p-6 
+           shadow-lg shadow-cyber-purple/10;
+  }
+  
+  .room-card {
+    @apply bg-dark-card border-2 border-gray-700 rounded-lg p-4 
+           hover:border-cyber-red transition-all duration-300 cursor-pointer
+           hover:shadow-lg hover:shadow-cyber-red/20;
+  }
+  
+  .room-card:hover {
+    @apply transform scale-105;
+  }
+  
+  .room-card.selected {
+    @apply border-cyber-red shadow-lg shadow-cyber-red/30;
+  }
+  
+  .temperature-bar {
+    @apply h-4 rounded-full transition-all duration-500;
+  }
+  
+  .glitch-text {
+    @apply text-4xl font-bold text-cyber-red;
+    text-shadow: 2px 2px #00f0ff, -2px -2px #b000ff;
+    animation: glitch 1s infinite;
+  }
+
+  /* 新增动画效果 */
+  @keyframes pulse-glow {
+    0%, 100% {
+      box-shadow: 0 0 20px rgba(168, 85, 247, 0.3);
+    }
+    50% {
+      box-shadow: 0 0 40px rgba(168, 85, 247, 0.6);
+    }
+  }
+
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+
+  @keyframes shimmer {
+    0% {
+      background-position: -200% 0;
+    }
+    100% {
+      background-position: 200% 0;
+    }
+  }
+
+  .animate-pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+
+  .animate-shimmer {
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+    background-size: 200% 100%;
+    animation: shimmer 2s infinite;
+  }
+}
+
+@keyframes glitch {
+  0%, 100% {
+    text-shadow: 2px 2px #00f0ff, -2px -2px #b000ff;
+  }
+  25% {
+    text-shadow: -2px 2px #00f0ff, 2px -2px #b000ff;
+  }
+  50% {
+    text-shadow: 2px -2px #00f0ff, -2px 2px #b000ff;
+  }
+  75% {
+    text-shadow: -2px -2px #00f0ff, 2px 2px #b000ff;
+  }
+}
