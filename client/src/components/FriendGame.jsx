@@ -25,7 +25,7 @@ function FriendGame({ onBackToMenu }) {
   useEffect(() => {
     // 初始化 socket 连接
     if (!socketRef.current) {
-      socketRef.current = io('http://localhost:5000', {
+      socketRef.current = io('https://my-game-1-hf2y.onrender.com', {
         transports: ['websocket']
       })
     }
